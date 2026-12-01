@@ -18,6 +18,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+    <script type="module" src="./js/main.js" defer></script>
     <title>FloraDesk</title>
   </head>
   <body class="bg-stone-200">
@@ -123,7 +124,8 @@
       </section>
 
       <section
-        class="articles-container grid grid-cols-4 grid-rows-2 gap-3 w-full mb-3 max-sm:grid-cols-1 max-md:grid-cols-2 max-lg:grid-cols-3"
+        id="articles-container"
+        class="grid grid-cols-4 grid-rows-2 gap-3 w-full mb-3 max-sm:grid-cols-1 max-md:grid-cols-2 max-lg:grid-cols-3"
       ></section>
 
       <template id="articles-template">
@@ -134,15 +136,24 @@
             Arcmatique
           </p>
           <p
-            class="stock-critic bg-red-700 text-red-100 text-sm rounded-lg p-1 w-fit absolute top-1 right-1 hidden"
+            class="stock-critic bg-amber-700 text-amber-100 text-sm rounded-lg p-1 w-fit absolute top-1 right-1 hidden"
           >
             <i class="fa-solid fa-triangle-exclamation"></i> Stock critique
+          </p>
+          <p
+            class="stock-vide bg-red-700 text-red-100 text-sm rounded-lg p-1 w-fit absolute top-1 right-1 hidden"
+          >
+            <i class="fa-solid fa-circle-xmark"></i> Stock vide
           </p>
           <div class="plant-img w-full h-1/2"></div>
           <div class="w-full h-1/2 p-2">
             <p class="plant-name font-bold text-lg">Menthe</p>
             <p class="scientific-name">Mertha surface</p>
             <small class="exposition">Soleil</small>
+            <small class="font-bold"
+              >arrosage:
+              <span class="watering font-normal">Fréquent</span></small
+            >
             <div class="flex justify-between items-center w-full">
               <span class="flex justify-between items-center gap-3">
                 <p class="text-md">
