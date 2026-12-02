@@ -1,12 +1,17 @@
 import { getPlants } from "./api.js";
+import { filterObj } from "./main.js";
+
+const plants = await getPlants();
 
 export async function printPlants() {
   const container = document.querySelector("#articles-container");
   const template = document.querySelector("#articles-template");
-  const plants = await getPlants();
-  if (plants.length > 0) {
-    container.innerHTML = "";
-    for (const plant of plants) {
+
+  const filtred = filterPlants();
+
+  container.innerHTML = "";
+  if (filtred.length > 0) {
+    for (const plant of filtred) {
       const card = template.content.cloneNode(true);
       if (plant.quantity == 0) {
         card.querySelector(".stock-vide").classList.remove("hidden");
@@ -26,4 +31,25 @@ export async function printPlants() {
       container.append(card);
     }
   }
+  if (filtred.length === 0) {
+    const emptyTemplate = document
+      .querySelector("#empty-template")
+      .content.cloneNode(true);
+    container.append(emptyTemplate);
+  }
+}
+
+function filterPlants() {
+  const filtred = plants.filter((plant) => {
+    return (
+      (plant.name
+        .toLowerCase()
+        .includes(filterObj.search.toLowerCase().trim()) ||
+        plant.scientificName
+          .toLowerCase()
+          .includes(filterObj.search.toLowerCase().trim())) &&
+      (filterObj.filter === "" || plant.category === filterObj.filter)
+    );
+  });
+  return filtred;
 }
