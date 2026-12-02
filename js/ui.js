@@ -1,5 +1,6 @@
 import { getPlants } from "./api.js";
 import { filterObj } from "./main.js";
+import { getDashboardData } from "./dashboard.js";
 
 const plants = await getPlants();
 
@@ -29,6 +30,7 @@ export async function printPlants() {
       card.querySelector(".price").textContent = plant.price;
 
       container.append(card);
+      getDashboardData();
     }
   }
   if (filtred.length === 0) {
@@ -36,10 +38,11 @@ export async function printPlants() {
       .querySelector("#empty-template")
       .content.cloneNode(true);
     container.append(emptyTemplate);
+    getDashboardData();
   }
 }
 
-function filterPlants() {
+export function filterPlants() {
   const filtred = plants.filter((plant) => {
     return (
       (plant.name
