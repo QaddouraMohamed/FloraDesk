@@ -1,17 +1,18 @@
-import { getPlants } from "./api.js";
+import { filterPlants } from "./ui.js";
 
 export async function getDashboardData() {
-  const plants = await getPlants();
+  const filtred = filterPlants();
+
   let references = 0;
   let inStock = 0;
   let totalValue = 0;
 
-  for (const plant of plants) {
+  for (const plant of filtred) {
     if (plant.quantity > 0) {
       references += 1;
     }
     inStock += plant.quantity;
-    totalValue += plant.price;
+    totalValue += plant.price * plant.quantity;
   }
 
   document.querySelector("#total-types").textContent = references;
