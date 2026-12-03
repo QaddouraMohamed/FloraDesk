@@ -69,13 +69,19 @@
       <div
         class="flex flex-col justify-between items-center gap-1 shrink bg-white rounded-lg p-2"
       >
-        <span class="flex justify-between items-center gap-2 w-full">
-          <input
-            type="text"
-            id="city"
-            class="border rounded-lg p-1 w-[60%]"
-            placeholder="Entrez la ville"
-          />
+        <span class="flex justify-between items-start gap-2 w-full">
+          <span class="w-[60%]">
+            <input
+              type="text"
+              id="city"
+              class="border rounded-lg p-1 w-full"
+              placeholder="Entrez la ville"
+            />
+            <small id="invalid-city-name" class="text-red-700 hidden">
+              Veuillez saisir un nom de ville valide.
+            </small>
+          </span>
+
           <button
             id="weather-btn"
             class="p-1 text-white bg-green-700 rounded-lg hover:bg-green-600 disabled:cursor-not-allowed"
@@ -83,10 +89,6 @@
             Consultez la météo
           </button>
         </span>
-
-        <small id="invalid-city-name" class="text-red-700 hidden"
-          >Veuillez saisir un nom de ville valide.</small
-        >
 
         <h3
           id="city-not-found"
