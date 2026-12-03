@@ -69,20 +69,50 @@
       <div
         class="flex flex-col justify-between items-center gap-1 shrink bg-white rounded-lg p-2"
       >
-        <input
-          type="text"
-          placeholder="Entrez la ville"
-          id="city"
-          class="border rounded-lg p-1 w-[90%]"
-        />
-        <p class="text-xl font-bold"><span id="temperature">31</span>&deg;C</p>
-        <span>
-          <p>Vent: <span id="wind-speed">12</span> km/h</p>
-          <p>Pluie: <span id="rain">0</span> mm</p>
+        <span class="flex justify-between items-start gap-2 w-full">
+          <span class="w-[60%]">
+            <input
+              type="text"
+              id="city"
+              class="border rounded-lg p-1 w-full"
+              placeholder="Entrez la ville"
+            />
+            <small id="invalid-city-name" class="text-red-700 hidden">
+              Veuillez saisir un nom de ville valide.
+            </small>
+          </span>
+
+          <button
+            id="weather-btn"
+            class="p-1 text-white bg-green-700 rounded-lg hover:bg-green-600 disabled:cursor-not-allowed"
+          >
+            Consultez la météo
+          </button>
         </span>
-        <p class="text-sm">
-          Forte chaleur: augmenter l'arrosage des jeunes plants.
-        </p>
+
+        <h3
+          id="city-not-found"
+          class="text-3xl text-gray-600 font-bold mt-3 mb-2 hidden"
+        >
+          <i class="fa-solid fa-cloud fa-float"></i>Météo indisponible pour
+          cette ville.
+        </h3>
+
+        <div
+          id="weather"
+          class="flex flex-col justify-between items-center gap-1 w-full mt-3 mb-2 hidden"
+        ></div>
+
+        <div
+          id="empty"
+          class="flex flex-col justify-between items-center gap-1 w-full mt-3 mb-2"
+        >
+          <h3 class="text-3xl font-bold">Aucune ville Sélectionnée</h3>
+          <p class="text-md text-gray-600">
+            Sélectionnez une commune ou recherchez une ville pour afficher ses
+            données météo.
+          </p>
+        </div>
       </div>
     </section>
 

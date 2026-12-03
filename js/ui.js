@@ -56,3 +56,13 @@ export function filterPlants() {
   });
   return filtred;
 }
+
+export function weatherLoader() {
+  const weatherContainer = document.querySelector("#weather");
+
+  document.querySelector("#city-not-found").classList.add("hidden");
+  document.querySelector("#empty").classList.add("hidden");
+  weatherContainer.classList.remove("hidden");
+  weatherContainer.innerHTML =
+    '<i class="fa-solid fa-sun fa-spin text-4xl font-bold"></i>';
+}
