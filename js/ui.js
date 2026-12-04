@@ -66,3 +66,11 @@ export function weatherLoader() {
   weatherContainer.innerHTML =
     '<i class="fa-solid fa-sun fa-spin text-4xl font-bold"></i>';
 }
+
+export function showModale(section) {
+  section.classList.remove("hidden");
+}
+
+export function hideModale(section) {
+  section.classList.add("hidden");
+}

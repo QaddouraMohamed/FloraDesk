@@ -1,13 +1,20 @@
-import { printPlants, weatherLoader } from "./ui.js";
+import { printPlants, weatherLoader, showModale, hideModale } from "./ui.js";
 import { getDashboardData } from "./dashboard.js";
 import { getCoordinates, getWeather } from "./api.js";
 import { printWeather, checkCity } from "./weather.js";
+import { checkRegex, addPlant } from "./crud.js";
 
 export const filterObj = { search: "", filter: "", page: 1 };
 
 const search = document.querySelector("#search");
 const filter = document.querySelector("#category");
 const weatherBtn = document.querySelector("#weather-btn");
+
+//----------crud consts
+const openAddBtn = document.querySelector("#add-btn");
+const closeAddBtns = document.querySelectorAll(".close-add");
+const addSection = document.querySelector("#add-section");
+const addForm = document.querySelector("#add-form");
 
 printPlants();
 
@@ -58,4 +65,43 @@ weatherBtn.addEventListener("click", async () => {
     const weather = await getWeather(coordinates);
     printWeather(weather);
   }
+});
+
+openAddBtn.addEventListener("click", () => showModale(addSection));
+
+closeAddBtns.forEach((btn) => {
+  btn.addEventListener("click", () => hideModale(addSection));
+});
+
+addForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.querySelector("#name-add");
+  const invalidName = document.querySelector("#invalid-name-add");
+  const scienName = document.querySelector("#scientific-name-add");
+  const invalidScienName = document.querySelector(
+    "#invalid-scientific-name-add",
+  );
+  const urlImage = document.querySelector("#url-img-add");
+  const invalidUrlImage = document.querySelector("#invalid-url-add");
+
+  checkRegex(
+    name,
+    invalidName,
+    scienName,
+    invalidScienName,
+    urlImage,
+    invalidUrlImage,
+  );
+
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData.entries());
+
+  addPlant(data);
+
+  printPlants();
+
+  getDashboardData();
+
+  hideModale(addSection);
 });
