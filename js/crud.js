@@ -1,3 +1,7 @@
+import { getPlants } from "./api.js";
+
+const plants = await getPlants();
+
 export function checkRegex(
   name,
   nameInvalid,
@@ -34,7 +38,6 @@ export function checkRegex(
 }
 
 export function addPlant(data) {
-  const plants = JSON.parse(localStorage.getItem("plants")) || [];
   let id = 0;
   if (plants.length > 0) {
     id = plants[plants.length - 1].id + 1;

@@ -73,7 +73,7 @@ closeAddBtns.forEach((btn) => {
   btn.addEventListener("click", () => hideModale(addSection));
 });
 
-addForm.addEventListener("submit", async (e) => {
+addForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const name = document.querySelector("#name-add");
