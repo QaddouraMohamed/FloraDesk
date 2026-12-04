@@ -2,13 +2,11 @@ import { getPlants } from "./api.js";
 import { filterObj } from "./main.js";
 import { getDashboardData } from "./dashboard.js";
 
-const plants = await getPlants();
-
 export async function printPlants() {
   const container = document.querySelector("#articles-container");
   const template = document.querySelector("#articles-template");
 
-  const filtred = filterPlants();
+  const filtred = await filterPlants();
 
   container.innerHTML = "";
   if (filtred.length > 0) {
@@ -30,7 +28,6 @@ export async function printPlants() {
       card.querySelector(".price").textContent = plant.price;
 
       container.append(card);
-      getDashboardData();
     }
   }
   if (filtred.length === 0) {
@@ -38,11 +35,12 @@ export async function printPlants() {
       .querySelector("#empty-template")
       .content.cloneNode(true);
     container.append(emptyTemplate);
-    getDashboardData();
   }
+  getDashboardData();
 }
 
-export function filterPlants() {
+export async function filterPlants() {
+  const plants = await getPlants();
   const filtred = plants.filter((plant) => {
     return (
       (plant.name
@@ -65,4 +63,12 @@ export function weatherLoader() {
   weatherContainer.classList.remove("hidden");
   weatherContainer.innerHTML =
     '<i class="fa-solid fa-sun fa-spin text-4xl font-bold"></i>';
+}
+
+export function showModale(section) {
+  section.classList.remove("hidden");
+}
+
+export function hideModale(section) {
+  section.classList.add("hidden");
 }

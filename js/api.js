@@ -1,12 +1,18 @@
 export async function getPlants() {
-  try {
-    const res = await fetch("../plants.json");
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    return data.plants;
-  } catch (error) {
-    console.error(error.message);
-    return [];
+  const storedPlants = JSON.parse(localStorage.getItem("plants")) || [];
+  if (storedPlants.length > 0) {
+    return storedPlants;
+  } else {
+    try {
+      const res = await fetch("../plants.json");
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      localStorage.setItem("plants", JSON.stringify(data.plants));
+      return data.plants;
+    } catch (error) {
+      console.error(error.message);
+      return [];
+    }
   }
 }
 

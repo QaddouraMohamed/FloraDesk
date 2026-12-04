@@ -1,7 +1,7 @@
 import { filterPlants } from "./ui.js";
 
 export async function getDashboardData() {
-  const filtred = filterPlants();
+  const filtred = await filterPlants();
 
   let references = 0;
   let inStock = 0;

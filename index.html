@@ -247,5 +247,182 @@
     >
       <p>&copy;<span id="year">2026</span> FloraDesk - Tous droits résérvés.</p>
     </footer>
+
+    <section
+      id="add-section"
+      class="flex justify-center items-center fixed inset-0 backdrop-blur-sm hidden"
+    >
+      <form
+        id="add-form"
+        class="flex flex-col justify-between items-start bg-stone-200 rounded-lg min-w-[40%] h-[90%] overflow-y-auto"
+      >
+        <span class="flex justify-between items-center p-3 w-full">
+          <h2 class="text-2xl">Ajouter une plante</h2>
+          <button
+            type="button"
+            class="close-add bg-red-700 text-white text-xl rounded-md p-2 hover:bg-red-500"
+          >
+            X
+          </button>
+        </span>
+
+        <span class="flex flex-col justify-start items-start gap-1 p-3 w-full">
+          <label for="name-add">Nom</label>
+          <input
+            type="text"
+            name="name-add"
+            id="name-add"
+            placeholder="Entrez le nom du plante"
+            class="w-full rounded-lg bg-white p-2"
+            required
+          />
+          <small id="invalid-name-add" class="text-red-700 hidden">
+            Veuillez saisir un nom valide.
+          </small>
+        </span>
+
+        <span class="flex flex-col justify-start items-start gap-1 p-3 w-full">
+          <label for="scientific-name-add">Nom scientifique</label>
+          <input
+            type="text"
+            name="scientific-name-add"
+            id="scientific-name-add"
+            placeholder="Entrez le nom scientifique du plante"
+            class="w-full rounded-lg bg-white p-2"
+            required
+          />
+          <small id="invalid-scientific-name-add" class="text-red-700 hidden">
+            Veuillez saisir un nom scientifique valide.
+          </small>
+        </span>
+
+        <span
+          class="flex justify-between items-center p-3 w-full max-sm:flex-col"
+        >
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-[50%] max-sm:w-full"
+          >
+            <label for="category-add">catégorie</label>
+            <select
+              name="category-add"
+              id="category-add"
+              class="w-full rounded-lg bg-white p-2 w-full"
+              required
+            >
+              <option value="">Entrez une catégorie</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+          </span>
+
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-[50%] max-sm:w-full"
+          >
+            <label for="exposition-add">Exposition</label>
+            <select
+              name="exposition-add"
+              id="exposition-add"
+              class="w-full rounded-lg bg-white p-2 w-full"
+              required
+            >
+              <option value="">Toutes les Exposition</option>
+              <option value="Plein soleil">Plein soleil</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Ombre">Ombre</option>
+            </select>
+          </span>
+        </span>
+
+        <span
+          class="flex justify-between items-center p-3 w-full max-sm:flex-col"
+        >
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-[50%] max-sm:w-full"
+          >
+            <label for="quantity-add">Quantité en stock</label>
+            <input
+              type="number"
+              name="quantity-add"
+              id="quantity-add"
+              class="w-full rounded-lg bg-white p-2 w-full"
+              min="0"
+              placeholder="Entrez la quantité en stock"
+              required
+            />
+          </span>
+
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-[50%] max-sm:w-full"
+          >
+            <label for="price-add">Prix unitaire (DH)</label>
+            <input
+              type="number"
+              name="price-add"
+              id="price-add"
+              class="w-full rounded-lg bg-white p-2 w-full"
+              min="0"
+              placeholder="Entrez le prix unitaire"
+              required
+            />
+          </span>
+        </span>
+
+        <span
+          class="flex justify-between items-center p-3 w-full max-sm:flex-col"
+        >
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-[50%] max-sm:w-full"
+          >
+            <label for="watering-add">Arrosage</label>
+            <select
+              name="watering-add"
+              id="watering-add"
+              class="w-full rounded-lg bg-white p-2 w-full"
+              required
+            >
+              <option value="">Tous les arrosages</option>
+              <option value="Faible">Faible</option>
+              <option value="Modéré">Modéré</option>
+              <option value="Fréquent">Fréquent</option>
+            </select>
+          </span>
+
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-full"
+          >
+            <label for="url-img-add">URL de l'image (optionnel)</label>
+            <input
+              type="text"
+              name="url-img-add"
+              id="url-img-add"
+              placeholder="Entrez l'url de l'image"
+              class="w-full rounded-lg bg-white p-2"
+            />
+            <small id="invalid-url-add" class="text-red-700 hidden">
+              Veuillez saisir un url valide.
+            </small>
+          </span>
+        </span>
+
+        <span class="flex justify-end items-center gap-3 p-3 w-full">
+          <button
+            type="button"
+            class="close-add bg-red-700 text-white text-xl rounded-md p-2 hover:bg-red-500"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="bg-green-700 text-white text-xl rounded-md p-2 hover:bg-green-500"
+          >
+            Enregistrer la plante
+          </button>
+        </span>
+      </form>
+    </section>
   </body>
 </html>
