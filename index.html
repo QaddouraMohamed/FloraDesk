@@ -424,5 +424,44 @@
         </span>
       </form>
     </section>
+
+    <section
+      id="delete-section"
+      class="flex justify-center items-center fixed inset-0 backdrop-blur-sm hidden"
+    >
+      <form
+        id="delete-form"
+        class="flex flex-col justify-between items-start bg-stone-200 rounded-lg min-w-[40%] h-[50%] overflow-y-auto"
+      >
+        <span class="flex justify-between items-center p-3 w-full">
+          <h2 class="text-2xl">Supprimer une plante</h2>
+          <button
+            type="button"
+            class="close-delete bg-stone-300 text-white text-xl rounded-md p-2 hover:bg-stone-600"
+          >
+            X
+          </button>
+        </span>
+
+        <h4 class="text-xl font-bold p-2">
+          Êtes-vous sûr de vouloir supprimer cette plante ?
+        </h4>
+
+        <span class="flex justify-end items-center gap-3 p-3 w-full">
+          <button
+            type="button"
+            class="close-delete bg-stone-300 text-white text-xl rounded-md p-2 hover:bg-stone-600"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="bg-red-700 text-white text-xl rounded-md p-2 hover:bg-red-500"
+          >
+            Enregistrer la plante
+          </button>
+        </span>
+      </form>
+    </section>
   </body>
 </html>

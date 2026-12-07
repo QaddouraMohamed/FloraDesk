@@ -12,6 +12,7 @@ export async function printPlants() {
   if (filtred.length > 0) {
     for (const plant of filtred) {
       const card = template.content.cloneNode(true);
+      card.querySelector(".plant").dataset.id = plant.id;
       if (plant.quantity == 0) {
         card.querySelector(".stock-vide").classList.remove("hidden");
       } else if (plant.quantity <= 5) {
