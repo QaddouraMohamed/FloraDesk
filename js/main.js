@@ -2,9 +2,11 @@ import { printPlants, weatherLoader, showModale, hideModale } from "./ui.js";
 import { getDashboardData } from "./dashboard.js";
 import { getCoordinates, getWeather } from "./api.js";
 import { printWeather, checkCity } from "./weather.js";
-import { checkRegex, addPlant } from "./crud.js";
+import { checkRegex, addPlant, deletePlant } from "./crud.js";
 
 export const filterObj = { search: "", filter: "", page: 1 };
+
+let id = null;
 
 const search = document.querySelector("#search");
 const filter = document.querySelector("#category");
@@ -15,6 +17,10 @@ const openAddBtn = document.querySelector("#add-btn");
 const closeAddBtns = document.querySelectorAll(".close-add");
 const addSection = document.querySelector("#add-section");
 const addForm = document.querySelector("#add-form");
+
+const deleteSection = document.querySelector("#delete-section");
+const closeDeleteBtns = document.querySelectorAll(".close-delete");
+const deleteForm = document.querySelector("#delete-form");
 
 printPlants();
 
@@ -40,9 +46,12 @@ document.querySelector("#articles-container").addEventListener("click", (e) => {
     filterObj.filter = "";
     printPlants();
   }
-});
 
-city.addEventListener("input", checkCity);
+  if (e.target.closest(".delete-btn")) {
+    id = e.target.closest(".plant").dataset.id;
+    showModale(deleteSection);
+  }
+});
 
 weatherBtn.addEventListener("click", async () => {
   const city = document.querySelector("#city");
@@ -104,4 +113,20 @@ addForm.addEventListener("submit", (e) => {
   getDashboardData();
 
   hideModale(addSection);
+});
+
+closeDeleteBtns.forEach((btn) => {
+  btn.addEventListener("click", () => hideModale(deleteSection));
+});
+
+deleteForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  deletePlant(id);
+
+  printPlants();
+
+  hideModale(deleteSection);
+
+  id = null;
 });

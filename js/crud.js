@@ -56,3 +56,13 @@ export function addPlant(data) {
   plants.push(newPlant);
   localStorage.setItem("plants", JSON.stringify(plants));
 }
+
+export function deletePlant(id) {
+  for (const plant of plants) {
+    if (plant.id === Number(id)) {
+      plants.splice(plants.indexOf(plant), 1);
+      localStorage.setItem("plants", JSON.stringify(plants));
+      break;
+    }
+  }
+}
