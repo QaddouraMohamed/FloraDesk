@@ -1,4 +1,10 @@
-import { printPlants, weatherLoader, showModale, hideModale } from "./ui.js";
+import {
+  printPlants,
+  sortPlants,
+  weatherLoader,
+  showModale,
+  hideModale,
+} from "./ui.js";
 import { getDashboardData } from "./dashboard.js";
 import { getCoordinates, getWeather } from "./api.js";
 import { printWeather, checkCity } from "./weather.js";
@@ -10,12 +16,13 @@ import {
   modifyPlant,
 } from "./crud.js";
 
-export const filterObj = { search: "", filter: "", page: 1 };
+export const filterObj = { search: "", filter: "", sort: "", page: 1 };
 
 let id = null;
 
 const search = document.querySelector("#search");
 const filter = document.querySelector("#category");
+const sortOption = document.querySelector("#sort");
 const weatherBtn = document.querySelector("#weather-btn");
 
 //----------crud consts
@@ -45,6 +52,11 @@ search.addEventListener("input", (e) => {
 
 filter.addEventListener("change", (e) => {
   filterObj.filter = e.target.value;
+  printPlants();
+});
+
+sortOption.addEventListener("change", (e) => {
+  filterObj.sort = e.target.value;
   printPlants();
 });
 

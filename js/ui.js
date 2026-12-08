@@ -2,6 +2,15 @@ import { getPlants } from "./api.js";
 import { filterObj } from "./main.js";
 import { getDashboardData } from "./dashboard.js";
 
+const sortingOptions = {
+  "name-asc": (a, b) => a.name.localeCompare(b.name),
+  "name-desc": (a, b) => b.name.localeCompare(a.name),
+  "price-asc": (a, b) => a.price - b.price,
+  "price-desc": (a, b) => b.price - a.price,
+  "quantity-asc": (a, b) => a.quantity - b.quantity,
+  "quantity-desc": (a, b) => b.quantity - a.quantity,
+};
+
 export async function printPlants() {
   const container = document.querySelector("#articles-container");
   const template = document.querySelector("#articles-template");
@@ -41,7 +50,7 @@ export async function printPlants() {
 }
 
 export async function filterPlants() {
-  const plants = await getPlants();
+  const plants = await sortPlants(filterObj.sort);
   const filtred = plants.filter((plant) => {
     return (
       (plant.name
@@ -54,6 +63,12 @@ export async function filterPlants() {
     );
   });
   return filtred;
+}
+
+export async function sortPlants(option) {
+  const plants = await getPlants();
+  const compare = sortingOptions[option];
+  return compare ? plants.toSorted(compare) : plants;
 }
 
 export function weatherLoader() {
