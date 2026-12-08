@@ -7,8 +7,8 @@ export function checkRegex(
   nameInvalid,
   scienName,
   scienNameInvalid,
-  url,
-  urlInvalid,
+  // url,
+  // urlInvalid,
 ) {
   //---------regex consts
   const nameRegex = /^\p{L}[\p{L}\p{M}\p{N}]*(?:[ '’-][\p{L}\p{M}\p{N}]+)*$/u;
@@ -28,13 +28,24 @@ export function checkRegex(
     scienNameInvalid.classList.add("hidden");
   }
 
-  if (!url.value) {
-    urlInvalid.classList.add("hidden");
-  } else if (!imageRegex.test(url.value) && url.value) {
-    urlInvalid.classList.remove("hidden");
-  } else if (imageRegex.test(url.value)) {
-    urlInvalid.classList.add("hidden");
-  }
+  // if (!url) {
+  //   urlInvalid.classList.add("hidden");
+  // } else if (!imageRegex.test(url.value) && url.value) {
+  //   urlInvalid.classList.remove("hidden");
+  // } else if (imageRegex.test(url.value)) {
+  //   urlInvalid.classList.add("hidden");
+  // }
+}
+
+export function fillmodale(oldData) {
+  document.querySelector("#name-modify").value = oldData.name;
+  document.querySelector("#scientific-name-modify").value =
+    oldData.scientificName;
+  document.querySelector("#category-modify").value = oldData.category;
+  document.querySelector("#exposition-modify").value = oldData.exposition;
+  document.querySelector("#quantity-modify").value = oldData.quantity;
+  document.querySelector("#price-modify").value = oldData.price;
+  document.querySelector("#watering-modify").value = oldData.watering;
 }
 
 export function addPlant(data) {
@@ -65,4 +76,19 @@ export function deletePlant(id) {
       break;
     }
   }
+}
+
+export function modifyPlant(data, id) {
+  for (const plant of plants) {
+    if (plant.id === Number(id)) {
+      plant.name = data["name-modify"];
+      plant.scientificName = data["scientific-name-modify"];
+      plant.category = data["category-modify"];
+      plant.exposition = data["exposition-modify"];
+      plant.watering = data["watering-modify"];
+      plant.quantity = data["quantity-modify"];
+      plant.price = data["price-modify"];
+    }
+  }
+  localStorage.setItem("plants", JSON.stringify(plants));
 }
