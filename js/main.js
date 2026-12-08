@@ -47,16 +47,19 @@ weatherBtn.setAttribute("disabled", "");
 
 search.addEventListener("input", (e) => {
   filterObj.search = e.target.value;
+  filterObj.page = 1;
   printPlants();
 });
 
 filter.addEventListener("change", (e) => {
   filterObj.filter = e.target.value;
+  filterObj.page = 1;
   printPlants();
 });
 
 sortOption.addEventListener("change", (e) => {
   filterObj.sort = e.target.value;
+  filterObj.page = 1;
   printPlants();
 });
 
@@ -198,4 +201,14 @@ modifyForm.addEventListener("submit", (e) => {
   hideModale(modifySection);
 
   id = null;
+});
+
+document.querySelector("#prv-page").addEventListener("click", () => {
+  filterObj.page--;
+  printPlants();
+});
+
+document.querySelector("#nxt-page").addEventListener("click", () => {
+  filterObj.page++;
+  printPlants();
 });
