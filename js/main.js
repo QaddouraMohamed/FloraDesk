@@ -97,6 +97,8 @@ document.querySelector("#articles-container").addEventListener("click", (e) => {
   }
 });
 
+city.addEventListener("input", checkCity);
+
 weatherBtn.addEventListener("click", async () => {
   const city = document.querySelector("#city");
   const empty = document.querySelector("#empty");

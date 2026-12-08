@@ -55,7 +55,7 @@ export function checkCity() {
   const weatherBtn = document.querySelector("#weather-btn");
   const empty = document.querySelector("#empty");
 
-  const cityRegex = /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u;
+  const cityRegex = /^[a-zA-Z]+(?:[\s.'-][a-zA-Z]+)*$/u;
 
   if (city.value === "") {
     weatherContainer.classList.add("hidden");
