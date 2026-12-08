@@ -11,7 +11,7 @@ export async function getDashboardData() {
     if (plant.quantity > 0) {
       references += 1;
     }
-    inStock += plant.quantity;
+    inStock += Number(plant.quantity);
     totalValue += plant.price * plant.quantity;
   }
 
