@@ -2,7 +2,13 @@ import { printPlants, weatherLoader, showModale, hideModale } from "./ui.js";
 import { getDashboardData } from "./dashboard.js";
 import { getCoordinates, getWeather } from "./api.js";
 import { printWeather, checkCity } from "./weather.js";
-import { checkRegex, addPlant, deletePlant } from "./crud.js";
+import {
+  checkRegex,
+  addPlant,
+  deletePlant,
+  fillmodale,
+  modifyPlant,
+} from "./crud.js";
 
 export const filterObj = { search: "", filter: "", page: 1 };
 
@@ -21,6 +27,10 @@ const addForm = document.querySelector("#add-form");
 const deleteSection = document.querySelector("#delete-section");
 const closeDeleteBtns = document.querySelectorAll(".close-delete");
 const deleteForm = document.querySelector("#delete-form");
+
+const modifySection = document.querySelector("#modify-section");
+const closeModifyBtns = document.querySelectorAll(".close-modify");
+const modifyForm = document.querySelector("#modify-form");
 
 printPlants();
 
@@ -50,6 +60,25 @@ document.querySelector("#articles-container").addEventListener("click", (e) => {
   if (e.target.closest(".delete-btn")) {
     id = e.target.closest(".plant").dataset.id;
     showModale(deleteSection);
+  }
+
+  if (e.target.closest(".edit-btn")) {
+    const plant = e.target.closest(".plant");
+    id = e.target.closest(".plant").dataset.id;
+
+    let oldData = {
+      name: plant.querySelector(".plant-name").textContent,
+      scientificName: plant.querySelector(".scientific-name").textContent,
+      category: plant.querySelector(".plant-category").textContent,
+      exposition: plant.querySelector(".exposition").textContent,
+      watering: plant.querySelector(".watering").textContent,
+      quantity: plant.querySelector(".quantity").textContent,
+      price: plant.querySelector(".price").textContent,
+      image: plant.querySelector(".plant-img").textContent,
+    };
+
+    showModale(modifySection);
+    fillmodale(oldData);
   }
 });
 
@@ -99,8 +128,8 @@ addForm.addEventListener("submit", (e) => {
     invalidName,
     scienName,
     invalidScienName,
-    urlImage,
-    invalidUrlImage,
+    // urlImage,
+    // invalidUrlImage,
   );
 
   const formData = new FormData(e.target);
@@ -127,6 +156,34 @@ deleteForm.addEventListener("submit", (e) => {
   printPlants();
 
   hideModale(deleteSection);
+
+  id = null;
+});
+
+closeModifyBtns.forEach((btn) => {
+  btn.addEventListener("click", () => hideModale(modifySection));
+});
+
+modifyForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const name = document.querySelector("#name-modify");
+  const invalidName = document.querySelector("#invalid-name-modify");
+  const scienName = document.querySelector("#scientific-name-modify");
+  const invalidScienName = document.querySelector(
+    "#invalid-scientific-name-modify",
+  );
+
+  checkRegex(name, invalidName, scienName, invalidScienName);
+
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData.entries());
+
+  modifyPlant(data, id);
+
+  printPlants();
+
+  hideModale(modifySection);
 
   id = null;
 });
