@@ -232,11 +232,17 @@
       </template>
 
       <section class="flex justify-center items-center gap-5 w-full">
-        <button id="prv-page" class="border rounded-md p-1 hover:text-gray-600">
+        <button
+          id="prv-page"
+          class="border rounded-md p-1 hover:text-gray-600 disabled:cursor-not-allowed"
+        >
           &lt;
         </button>
         <p><span id="items-of">8</span>/<span id="items-from">16</span></p>
-        <button id="nxt-page" class="border rounded-md p-1 hover:text-gray-600">
+        <button
+          id="nxt-page"
+          class="border rounded-md p-1 hover:text-gray-600 disabled:cursor-not-allowed"
+        >
           &gt;
         </button>
       </section>

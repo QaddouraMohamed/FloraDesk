@@ -16,10 +16,14 @@ export async function printPlants() {
   const template = document.querySelector("#articles-template");
 
   const filtred = await filterPlants();
+  const per_page = 8;
+  const totalPages = Math.ceil(filtred.length / per_page);
+  const start = (filterObj.page - 1) * per_page;
+  const plants_to_show = filtred.slice(start, start + per_page);
 
   container.innerHTML = "";
   if (filtred.length > 0) {
-    for (const plant of filtred) {
+    for (const plant of plants_to_show) {
       const card = template.content.cloneNode(true);
       card.querySelector(".plant").dataset.id = plant.id;
       if (plant.quantity == 0) {
@@ -39,6 +43,11 @@ export async function printPlants() {
 
       container.append(card);
     }
+    document.querySelector("#items-of").textContent = filterObj.page;
+    document.querySelector("#items-from").textContent = totalPages;
+    document.querySelector("#prv-page").disabled = filterObj.page === 1;
+    document.querySelector("#nxt-page").disabled =
+      filterObj.page === totalPages;
   }
   if (filtred.length === 0) {
     const emptyTemplate = document
