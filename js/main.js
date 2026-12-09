@@ -131,38 +131,49 @@ closeAddBtns.forEach((btn) => {
 addForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const name = document.querySelector("#name-add");
-  const invalidName = document.querySelector("#invalid-name-add");
-  const scienName = document.querySelector("#scientific-name-add");
-  const invalidScienName = document.querySelector(
-    "#invalid-scientific-name-add",
-  );
-  const urlImage = document.querySelector("#url-img-add");
-  const invalidUrlImage = document.querySelector("#invalid-url-add");
-
-  checkRegex(
-    name,
-    invalidName,
-    scienName,
-    invalidScienName,
-    // urlImage,
-    // invalidUrlImage,
-  );
-
   const formData = new FormData(e.target);
   const data = Object.fromEntries(formData.entries());
 
-  addPlant(data);
+  const invalidName = document.querySelector("#invalid-name-add");
+  const invalidScienName = document.querySelector(
+    "#invalid-scientific-name-add",
+  );
+  const invalidCategory = document.querySelector("#invalid-category-add");
+  const invalidExposition = document.querySelector("#invalid-exposition-add");
+  const invalidQuantity = document.querySelector("#invalid-quantity-add");
+  const invalidPrice = document.querySelector("#invalid-price-add");
+  const invalidWatering = document.querySelector("#invalid-watering-add");
+  const invalidUrlImage = document.querySelector("#invalid-url-add");
 
-  printPlants();
+  let form = "add";
 
-  getDashboardData();
+  let regexGood = checkRegex(
+    data,
+    form,
+    invalidName,
+    invalidScienName,
+    invalidCategory,
+    invalidExposition,
+    invalidQuantity,
+    invalidPrice,
+    invalidWatering,
+    invalidUrlImage,
+  );
 
-  hideModale(addSection);
+  if (regexGood) {
+    addPlant(data);
+
+    printPlants();
+
+    hideModale(addSection);
+  }
 });
 
 closeDeleteBtns.forEach((btn) => {
-  btn.addEventListener("click", () => hideModale(deleteSection));
+  btn.addEventListener("click", () => {
+    hideModale(deleteSection);
+    id = null;
+  });
 });
 
 deleteForm.addEventListener("submit", (e) => {
@@ -178,31 +189,55 @@ deleteForm.addEventListener("submit", (e) => {
 });
 
 closeModifyBtns.forEach((btn) => {
-  btn.addEventListener("click", () => hideModale(modifySection));
+  btn.addEventListener("click", () => {
+    hideModale(modifySection);
+    id = null;
+  });
 });
 
 modifyForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const name = document.querySelector("#name-modify");
-  const invalidName = document.querySelector("#invalid-name-modify");
-  const scienName = document.querySelector("#scientific-name-modify");
-  const invalidScienName = document.querySelector(
-    "#invalid-scientific-name-modify",
-  );
-
-  checkRegex(name, invalidName, scienName, invalidScienName);
-
   const formData = new FormData(e.target);
   const data = Object.fromEntries(formData.entries());
 
-  modifyPlant(data, id);
+  const invalidName = document.querySelector("#invalid-name-modify");
+  const invalidScienName = document.querySelector(
+    "#invalid-scientific-name-modify",
+  );
+  const invalidCategory = document.querySelector("#invalid-category-modify");
+  const invalidExposition = document.querySelector(
+    "#invalid-exposition-modify",
+  );
+  const invalidQuantity = document.querySelector("#invalid-quantity-modify");
+  const invalidPrice = document.querySelector("#invalid-price-modify");
+  const invalidWatering = document.querySelector("#invalid-watering-modify");
+  const invalidUrlImage = document.querySelector("#invalid-url-modify");
 
-  printPlants();
+  let form = "modify";
 
-  hideModale(modifySection);
+  let regexGood = checkRegex(
+    data,
+    form,
+    invalidName,
+    invalidScienName,
+    invalidCategory,
+    invalidExposition,
+    invalidQuantity,
+    invalidPrice,
+    invalidWatering,
+    invalidUrlImage,
+  );
 
-  id = null;
+  if (regexGood) {
+    modifyPlant(data, id);
+
+    printPlants();
+
+    hideModale(modifySection);
+
+    id = null;
+  }
 });
 
 document.querySelector("#prv-page").addEventListener("click", () => {

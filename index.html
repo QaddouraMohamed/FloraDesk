@@ -261,6 +261,7 @@
       <form
         id="add-form"
         class="flex flex-col justify-between items-start bg-stone-200 rounded-lg min-w-[40%] h-[90%] overflow-y-auto"
+        novalidate
       >
         <span class="flex justify-between items-center p-3 w-full">
           <h2 class="text-2xl">Ajouter une plante</h2>
@@ -322,6 +323,9 @@
               <option value="Succulente">Succulente</option>
               <option value="Plante ornementale">Plante ornementale</option>
             </select>
+            <small id="invalid-category-add" class="text-red-700 hidden">
+              Veuillez saisir une catégorie.
+            </small>
           </span>
 
           <span
@@ -334,12 +338,15 @@
               class="w-full rounded-lg bg-white p-2 w-full"
               required
             >
-              <option value="">Toutes les Exposition</option>
+              <option value="">Toutes les exposition</option>
               <option value="Plein soleil">Plein soleil</option>
               <option value="Lumière indirecte">Lumière indirecte</option>
               <option value="Mi-ombre">Mi-ombre</option>
               <option value="Ombre">Ombre</option>
             </select>
+            <small id="invalid-exposition-add" class="text-red-700 hidden">
+              Veuillez saisir une exposition.
+            </small>
           </span>
         </span>
 
@@ -359,6 +366,9 @@
               placeholder="Entrez la quantité en stock"
               required
             />
+            <small id="invalid-quantity-add" class="text-red-700 hidden">
+              Veuillez saisir un nombre de quantité valide.
+            </small>
           </span>
 
           <span
@@ -374,6 +384,9 @@
               placeholder="Entrez le prix unitaire"
               required
             />
+            <small id="invalid-price-add" class="text-red-700 hidden">
+              Veuillez saisir un prix valide.
+            </small>
           </span>
         </span>
 
@@ -395,6 +408,9 @@
               <option value="Modéré">Modéré</option>
               <option value="Fréquent">Fréquent</option>
             </select>
+            <small id="invalid-watering-add" class="text-red-700 hidden">
+              Veuillez saisir l'arrosage.
+            </small>
           </span>
 
           <span
@@ -402,7 +418,7 @@
           >
             <label for="url-img-add">URL de l'image (optionnel)</label>
             <input
-              type="text"
+              type="url"
               name="url-img-add"
               id="url-img-add"
               placeholder="Entrez l'url de l'image"
@@ -425,7 +441,7 @@
             type="submit"
             class="bg-green-700 text-white text-xl rounded-md p-2 hover:bg-green-500"
           >
-            Enregistrer la plante
+            Enregistrer
           </button>
         </span>
       </form>
@@ -438,6 +454,7 @@
       <form
         id="modify-form"
         class="flex flex-col justify-between items-start bg-stone-200 rounded-lg min-w-[40%] h-[90%] overflow-y-auto"
+        novalidate
       >
         <span class="flex justify-between items-center p-3 w-full">
           <h2 class="text-2xl">Modifier une plante</h2>
@@ -502,6 +519,9 @@
               <option value="Succulente">Succulente</option>
               <option value="Plante ornementale">Plante ornementale</option>
             </select>
+            <small id="invalid-category-modify" class="text-red-700 hidden">
+              Veuillez saisir une catégorie.
+            </small>
           </span>
 
           <span
@@ -514,12 +534,15 @@
               class="w-full rounded-lg bg-white p-2 w-full"
               required
             >
-              <option value="">Toutes les Exposition</option>
+              <option value="">Toutes les exposition</option>
               <option value="Plein soleil">Plein soleil</option>
               <option value="Lumière indirecte">Lumière indirecte</option>
               <option value="Mi-ombre">Mi-ombre</option>
               <option value="Ombre">Ombre</option>
             </select>
+            <small id="invalid-exposition-modify" class="text-red-700 hidden">
+              Veuillez saisir une exposition.
+            </small>
           </span>
         </span>
 
@@ -539,6 +562,9 @@
               placeholder="Entrez la quantité en stock"
               required
             />
+            <small id="invalid-quantity-modify" class="text-red-700 hidden">
+              Veuillez saisir un nombre de quantité valide.
+            </small>
           </span>
 
           <span
@@ -554,22 +580,50 @@
               placeholder="Entrez le prix unitaire"
               required
             />
+            <small id="invalid-price-modify" class="text-red-700 hidden">
+              Veuillez saisir un prix valide.
+            </small>
           </span>
         </span>
 
-        <span class="flex flex-col justify-start items-start gap-1 p-3 w-full">
-          <label for="watering-modify">Arrosage</label>
-          <select
-            name="watering-modify"
-            id="watering-modify"
-            class="w-full rounded-lg bg-white p-2 w-full"
-            required
+        <span
+          class="flex justify-between items-center p-3 w-full max-sm:flex-col"
+        >
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-[50%] max-sm:w-full"
           >
-            <option value="">Tous les arrosages</option>
-            <option value="Faible">Faible</option>
-            <option value="Modéré">Modéré</option>
-            <option value="Fréquent">Fréquent</option>
-          </select>
+            <label for="watering-modify">Arrosage</label>
+            <select
+              name="watering-modify"
+              id="watering-modify"
+              class="w-full rounded-lg bg-white p-2 w-full"
+              required
+            >
+              <option value="">Tous les arrosages</option>
+              <option value="Faible">Faible</option>
+              <option value="Modéré">Modéré</option>
+              <option value="Fréquent">Fréquent</option>
+            </select>
+            <small id="invalid-watering-modify" class="text-red-700 hidden">
+              Veuillez saisir l'arrosage.
+            </small>
+          </span>
+
+          <span
+            class="flex flex-col justify-start items-start gap-1 p-3 w-full"
+          >
+            <label for="url-img-modify">URL de l'image (optionnel)</label>
+            <input
+              type="url"
+              name="url-img-modify"
+              id="url-img-modify"
+              placeholder="Entrez l'url de l'image"
+              class="w-full rounded-lg bg-white p-2"
+            />
+            <small id="invalid-url-modify" class="text-red-700 hidden">
+              Veuillez saisir un url valide.
+            </small>
+          </span>
         </span>
 
         <span class="flex justify-end items-center gap-3 p-3 w-full">
