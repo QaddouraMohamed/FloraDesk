@@ -3,38 +3,95 @@ import { getPlants } from "./api.js";
 const plants = await getPlants();
 
 export function checkRegex(
-  name,
-  nameInvalid,
-  scienName,
-  scienNameInvalid,
-  // url,
-  // urlInvalid,
+  data,
+  form,
+  invalidName,
+  invalidScienName,
+  invalidCategory,
+  invalidExposition,
+  invalidQuantity,
+  invalidPrice,
+  invalidWatering,
+  invalidUrlImage,
 ) {
   //---------regex consts
   const nameRegex = /^\p{L}[\p{L}\p{M}\p{N}]*(?:[ '’-][\p{L}\p{M}\p{N}]+)*$/u;
-  //   const scienNameRegex = /^[A-Z][a-z]+(?: [a-z]+(?:-[a-z]+)?){1,3}$/;
+  const quantityRegex = /^(0|[1-9]\d*)$/;
+  const priceRegex = /^\+?(?:\d+\.?\d*|\.\d+)$/;
   const imageRegex =
     /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s?#]+(?:\?[^\s#]*)?$/i;
+  let check = true;
 
-  if (!nameRegex.test(name.value) && name.value) {
-    nameInvalid.classList.remove("hidden");
-  } else if (nameRegex.test(name.value)) {
-    nameInvalid.classList.add("hidden");
+  // name
+  if (!data[`name-${form}`] || !nameRegex.test(data[`name-${form}`])) {
+    invalidName.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidName.classList.add("hidden");
   }
 
-  if (!nameRegex.test(scienName.value) && scienName.value) {
-    scienNameInvalid.classList.remove("hidden");
-  } else if (nameRegex.test(scienName.value)) {
-    scienNameInvalid.classList.add("hidden");
+  // scientific name
+  if (
+    !data[`scientific-name-${form}`] ||
+    !nameRegex.test(data[`scientific-name-${form}`])
+  ) {
+    invalidScienName.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidScienName.classList.add("hidden");
   }
 
-  // if (!url) {
-  //   urlInvalid.classList.add("hidden");
-  // } else if (!imageRegex.test(url.value) && url.value) {
-  //   urlInvalid.classList.remove("hidden");
-  // } else if (imageRegex.test(url.value)) {
-  //   urlInvalid.classList.add("hidden");
-  // }
+  // category
+  if (!data[`category-${form}`]) {
+    invalidCategory.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidCategory.classList.add("hidden");
+  }
+
+  // exposition
+  if (!data[`exposition-${form}`]) {
+    invalidExposition.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidExposition.classList.add("hidden");
+  }
+
+  // quantity
+  if (
+    !data[`quantity-${form}`] ||
+    !quantityRegex.test(data[`quantity-${form}`])
+  ) {
+    invalidQuantity.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidQuantity.classList.add("hidden");
+  }
+
+  // price
+  if (!data[`price-${form}`] || !priceRegex.test(data[`price-${form}`])) {
+    invalidPrice.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidPrice.classList.add("hidden");
+  }
+
+  // watering
+  if (!data[`watering-${form}`]) {
+    invalidWatering.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidWatering.classList.add("hidden");
+  }
+
+  if (data[`url-img-${form}`] && !imageRegex.test(url)) {
+    invalidUrlImage.classList.remove("hidden");
+    check = false;
+  } else {
+    invalidUrlImage.classList.add("hidden");
+  }
+
+  return check;
 }
 
 export function fillmodale(oldData) {
